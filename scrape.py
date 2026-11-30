@@ -265,6 +265,13 @@ def render(ma, now, panelek):
     tabs, napok = [], []
     for d, tartalom in panelek:
         iso = d.isoformat()
+        # Az étlap része külön blokkba kerül, hogy az elavult oldalon a böngésző elrejthesse (lásd template.html).
+        tartalom = re.sub(
+            r'(</header>)(.*?)(<p class="forras">)',
+            r'\1<div class="adat">\2</div>'
+            r'<p class="uzenet regi">Ma még nem sikerült frissíteni az oldalt. '
+            r'Az aktuális menüt az alábbi linkeken nézheted meg.</p>\3',
+            tartalom, flags=re.S)
         tabs.append(f'<button type="button" role="tab" class="tab" id="tab-{iso}" data-datum="{iso}" '
                     f'aria-controls="nap-{iso}" aria-label="{e(datum_hu(d))}">'
                     f'<span class="tnap">{ROVID[d.weekday()]}</span><span class="tszam">{d.day}</span></button>')

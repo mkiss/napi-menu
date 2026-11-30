@@ -60,6 +60,9 @@ li{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px s
 .arak{margin:1rem 0 0;font-size:.9rem;color:var(--halvany)}
 .uzenet{margin:1rem 0 0;padding:.85rem 1rem;border-left:4px solid var(--paprika);background:color-mix(in srgb,var(--paprika) 8%,transparent)}
 .forras{margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.92rem}
+.regi{display:none}
+.elavult .adat{display:none}
+.elavult .regi{display:block}
 a{color:var(--tinta);text-decoration-color:var(--paprika);text-underline-offset:3px}
 a[href^="tel"]{white-space:nowrap}
 a:focus-visible{outline:3px solid var(--paprika);outline-offset:2px;border-radius:2px}
@@ -82,6 +85,8 @@ footer{margin-top:3rem;color:var(--halvany);font-size:.85rem}
   var napok=[].slice.call(document.querySelectorAll('.nap'));
   var ma;
   try{ma=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Budapest'}).format(new Date());}catch(x){ma='{{MA}}';}
+  // Ha az oldalt nem ma generálták, a menü elavult: csak a linkeket és egy figyelmeztetést mutatjuk.
+  if(ma!=='{{MA}}')document.querySelector('main').classList.add('elavult');
   function valaszt(d,fokusz){
     tabs.forEach(function(t){var on=t.dataset.datum===d;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&fokusz)t.focus();});
     napok.forEach(function(n){n.hidden=n.dataset.datum!==d;});
